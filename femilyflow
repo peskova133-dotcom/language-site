@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FamilyFlow — Семейный бюджет</title>
+<style>
+  body{font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:16px;background:#f5f6fa;color:#222}
+  h1{text-align:center}
+  h2{margin-top:0}
+  .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  input,select,button{font-size:16px;padding:8px;border-radius:8px;border:1px solid #bbb}
+  button{background:#4a6fdc;color:#fff;border:none;cursor:pointer}
+  button:hover{background:#3558c0}
+  .del{background:#d9534f;padding:4px 10px}
+  .kpi{display:flex;flex-wrap:wrap;gap:12px}
+  .kpi div{flex:1;min-width:180px;padding:12px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
+  .inc{background:#e3f6e8;color:#1e7a3c}
+  .exp{background:#fde8e8;color:#b22d2d}
+  .bal{background:#e6edff;color:#2b4bb0}
+  .small{font-size:14px;font-weight:normal}
+  .bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+  .bar-name{width:130px;font-size:14px}
+  .bar-wrap{flex:1;background:#eee;border-radius:6px;overflow:hidden}
+  .bar{height:20px;border-radius:6px}
+  .bar-val{width:130px;text-align:right;font-size:14px}
+  table{width:100%;border-collapse:collapse}
+  td,th{padding:6px;border-bottom:1px solid #eee;text-align:left;font-size:15px}
+  .answer{background:#fff8e1;padding:12px;border-radius:10px;margin-top:8px}
+
+:root{--ink:#243052;--muted:#687794;--purple:#7857e8;--line:#e9e8f3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;max-width:1240px;padding:28px;color:var(--ink);background:radial-gradient(ellipse at 0 0,#e7dcff,transparent 40%),radial-gradient(ellipse at 100% 30%,#d4f5ee,transparent 45%),#f5f6fc;min-height:100vh}h1,h2,h3{letter-spacing:-.04em}h2{font-size:24px;margin-bottom:20px}h3{font-size:17px;margin-top:26px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#34276e,#7956df 65%,#b980ec);color:white;padding:34px;border-radius:30px;margin:20px 0 24px;box-shadow:0 18px 45px #7857e82b}.hero:after{content:'₽';position:absolute;right:40px;top:-55px;font-size:260px;font-weight:900;color:#ffffff13;pointer-events:none}.hero h1{text-align:left;font-size:clamp(30px,5vw,50px);margin:10px 0}.hero p{color:#ede5ff;max-width:580px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:900;font-size:22px;margin-right:auto}.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:10px}.card{border:1px solid #ffffff;border-radius:24px;padding:25px;margin-bottom:20px;box-shadow:0 8px 35px #3435650b;animation:appear .45s ease both} .row{gap:12px;margin-bottom:12px;align-items:center}input,select,button{font-family:inherit;font-size:14px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);min-width:0}input,select{background:#f9f9fd;color:var(--ink)}input:focus,select:focus{outline:2px solid #b6a3ff}button{background:linear-gradient(110deg,#7857e8,#9569ef);font-weight:700;box-shadow:0 4px 12px #7857e822;transition:.2s}button:hover{background:#6646d5;transform:translateY(-2px)}button.secondary{background:#f0ebff;color:#6847ca;box-shadow:none}.del{background:#fff0f1;color:#d44d68;box-shadow:none}.kpi{gap:14px}.kpi div{padding:23px;text-align:left;border-radius:20px;font-size:14px;min-width:180px}.kpi span{display:block;font-size:clamp(23px,3vw,33px);letter-spacing:-.05em;margin-top:12px}.kpi .small{padding:0;font-size:12px;margin-top:8px}.inc{background:linear-gradient(135deg,#dbfaeb,#baf0dc);color:#087b56}.exp{background:linear-gradient(135deg,#ffebdf,#ffd1d6);color:#b74660}.bal{background:linear-gradient(135deg,#e9e1ff,#d7c8ff);color:#6342b6}.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chartbox{background:#fafaff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.chartbox h3{margin-top:0}.bar-row{gap:8px;margin:12px 0}.bar-name{width:95px;overflow-wrap:anywhere;font-size:12px}.bar-val{width:112px;font-size:12px}.bar{height:12px;animation:grow .6s ease;transform-origin:left}.bar-wrap{background:#eaeaf5}.donut{width:150px;height:150px;border-radius:50%;margin:10px auto 20px;display:grid;place-items:center}.donut div{background:#fafaff;width:112px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:800;font-size:15px}.donut small{font-size:11px;color:var(--muted)}.answer{background:linear-gradient(130deg,#f0eaff,#e6f8f4);border:1px solid #e4dcfa;padding:20px;border-radius:18px;line-height:1.6}.tablewrap{overflow:auto}td,th{padding:13px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:12px;text-transform:uppercase}td button{padding:7px 10px}.sectiontag{color:var(--purple);font-size:11px;font-weight:900;letter-spacing:.13em}.hint{font-size:13px;color:var(--muted)}.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.quick button{font-size:12px}.toast{position:fixed;bottom:20px;right:20px;background:#28354f;color:white;padding:14px 20px;border-radius:14px;z-index:10;box-shadow:0 8px 30px #0002}.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.flow{display:flex;height:15px;border-radius:12px;overflow:hidden;background:#eee;margin:10px 0}.flow i{display:block}.goal{padding:16px;border-radius:16px;background:#fff7e5;margin-top:16px}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(max-width:760px){body{padding:12px}.hero,.card{padding:19px}.charts{grid-template-columns:1fr}.nav a{font-size:12px;padding:4px}.row input,.row select{flex:1 1 135px}.kpi div{min-width:135px}.bar-name{width:75px}.bar-val{width:100px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}.nav{position:sticky;top:0;z-index:5;background:#f6f4ffed;padding:12px;border-radius:18px;backdrop-filter:blur(12px)}button.navtab{background:white;color:#453b6b;box-shadow:none;border:1px solid #e5dff7}button.navtab.active{background:#6444c5;color:white}.incomeButton{background:#087c5e!important;color:white!important}.expenseButton{background:#c43f60!important;color:white!important}.hero button{font-size:16px;padding:16px 20px}.hero{padding:24px}.hero h1{font-size:34px}.hero:after{z-index:0}.hero button{position:relative;z-index:1}#entry{background:#f5f3ff;border:2px solid #c9b9ff;border-radius:20px;padding:20px;margin-top:20px}#entry label{display:flex;flex-direction:column;gap:7px;font-weight:700;flex:1;min-width:140px}#entry input,#entry select{background:white;width:100%}.chatuser{background:#7050d4;color:white;padding:14px;border-radius:18px 18px 3px 18px;margin:16px 0 8px auto;width:fit-content;max-width:90%}#chat .answer{white-space:pre-wrap;margin:8px 0}.navtab:focus-visible,button:focus-visible{outline:3px solid #f0a83a;outline-offset:3px}@media(max-width:760px){.nav{position:static}.hero button{width:100%;margin:5px 0}#entry label{flex-basis:100%}} </style>
+</head>
+<body>
+<nav class="nav"><span class="brand">◈ Family<span style="color:#7857e8">Flow</span></span><button class="navtab" data-page="operations" onclick="showPage('operations')">▤ Операции</button><button class="navtab" data-page="analytics" onclick="showPage('analytics')">◉ Аналитика</button><button class="navtab" data-page="assistant" onclick="showPage('assistant')">✦ Финансовый агент</button><button class="secondary" onclick="exportCSV()">↓ CSV</button></nav><header class="hero"><div class="eyebrow">Личное финансовое пространство</div><h1>Деньги под контролем.</h1><p>Семейный бюджет, спокойствие и большие мечты — в одном месте.</p><button class="incomeButton" onclick="startOp('income')">＋ Добавить доход</button> <button class="expenseButton" onclick="startOp('expense')">− Добавить расход</button> <button class="secondary" onclick="showPage('assistant')">✦ Спросить помощника</button></header>
+
+<!-- 1. УЧЁТ ОПЕРАЦИЙ -->
+<div class="card" id="operations"><div class="sectiontag">01 / УЧЁТ</div><h2>Мои доходы и расходы</h2><div class="quick"><button class="incomeButton" onclick="startOp('income')">＋ Добавить доход</button><button class="expenseButton" onclick="startOp('expense')">− Добавить расход</button></div><div id="entry" hidden><h3 id="formTitle">Новая операция</h3>
+  <div class="row">
+    <label>Тип операции<select id="type" onchange="fillCats();updateFormTitle()">
+      <option value="expense">Расход</option>
+      <option value="income">Доход</option>
+    </select></label>
+    <label>Сумма, ₽<input id="amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+    <label>Категория<select id="cat"></select></label>
+    <label>Дата операции<input id="date" type="date"></label>
+  </div>
+  <div class="row">
+    <input id="note" type="text" placeholder="Комментарий (не обязательно)" style="flex:1">
+    <button id="saveOp" onclick="addOp()">＋ Добавить</button><button id="cancelEdit" class="secondary" onclick="closeEntry()">Отмена</button>
+  </div>
+  <div class="row">
+    <input id="newCat" type="text" placeholder="Новая категория">
+    <button onclick="addCat()">＋ Создать категорию</button>
+  </div></div><p class="hint">Нажмите на доход или расход, чтобы внести новую запись. Для изменения существующей записи используйте кнопку «Редактировать» в истории.</p>
+</div>
+
+<!-- 2. АНАЛИТИКА -->
+<div class="card" id="analytics"><div class="sectiontag">02 / ДАШБОРД</div><h2>Финансовая аналитика</h2><div class="quick"><button class="secondary" onclick="preset('month')">Этот месяц</button><button class="secondary" onclick="preset('prev')">Прошлый месяц</button><button class="secondary" onclick="preset('year')">Этот год</button><button class="secondary" onclick="preset('all')">Всё время</button></div>
+  <div class="row">
+    <label>С: <input id="from" type="date" onchange="render()"></label>
+    <label>По: <input id="to" type="date" onchange="render()"></label>
+  </div>
+  <div class="kpi">
+    <div class="inc">Доходы<br><span id="kInc"></span></div>
+    <div class="exp">Расходы<br><span id="kExp"></span></div>
+    <div class="bal">Остаток<br><span id="kBal"></span>
+      <div class="small" id="kSave"></div></div>
+  </div>
+  <h3>Соотношение доходов и расходов</h3><div id="flow" class="flow"></div><div id="flowNote" class="hint"></div><div class="charts"><div class="chartbox"><h3>Расходы по категориям</h3><div id="donutExp"></div><div id="chartExp"></div></div><div class="chartbox"><h3>Доходы по источникам</h3><div id="donutInc"></div><div id="chartInc"></div></div></div><div class="goal"><strong>✦ Лимит расходов за выбранный период</strong><div class="row" style="margin-top:12px"><input id="limit" type="number" min="0" placeholder="Ваш лимит, ₽" onchange="setLimit()"><span id="limitNote" class="hint"></span></div><div id="limitBar" class="flow"></div></div>
+</div>
+
+<!-- СПИСОК -->
+<div class="card" id="history">
+  <h2>История операций</h2><div class="quick"><button class="secondary" onclick="preset('all')">Все даты</button><button class="secondary" onclick="preset('month')">Этот месяц</button><button class="secondary" onclick="showPage('analytics')">Настроить период</button></div><div class="row"><input id="search" placeholder="Поиск по категории или комментарию" oninput="render()" style="flex:1"><select id="filter" onchange="render()"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option></select></div><div class="tablewrap"><table>
+    <thead><tr><th>Дата</th><th>Категория</th><th>Сумма</th><th>Комментарий</th><th></th></tr></thead>
+    <tbody id="list"></tbody>
+  </table></div>
+</div>
+
+<!-- 3. ПОМОЩНИК -->
+<div class="card" id="assistant"><div class="sectiontag">03 / УМНЫЙ ПОМОЩНИК</div><h2>✦ Ваш финансовый агент</h2><p class="hint">Локальный аналитический помощник · отвечает по вашим операциям за выбранный период, без подключения ИИ.</p><div class="quick"><button class="secondary" onclick="quickAsk('На что уходит больше всего?')">Куда уходят деньги?</button><button class="secondary" onclick="quickAsk('Сколько осталось?')">Сколько осталось?</button><button class="secondary" onclick="quickAsk('Как сэкономить?')">Как сэкономить?</button></div>
+  <div class="row">
+    <input id="q" type="text" style="flex:1" placeholder="Например: сколько потратили на продукты?"
+           onkeydown="if(event.key==='Enter')ask()">
+    <button onclick="ask()">Спросить</button>
+  </div>
+  <div id="chat" aria-live="polite"><div class="answer">Здравствуйте! Я помогу разобраться в вашем бюджете. Задайте вопрос или нажмите одну из подсказок.</div></div><div id="answer" class="answer" hidden></div><div class="quick"><button class="secondary" onclick="quickAsk('Проанализируй бюджет')">Полный анализ бюджета</button><button class="secondary" onclick="quickAsk('Сравни с прошлым месяцем')">Сравнить с прошлым месяцем</button><button class="secondary" onclick="clearChat()">Новый диалог</button></div><p class="hint">Для произвольных вопросов можно передать отчёт в ChatGPT. Данные будут скопированы только после вашего подтверждения.</p><button onclick="copyReport()">Скопировать отчёт для ChatGPT</button> <a href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть ChatGPT ↗</a>
+</div>
+
+<div class="quick"><button class="secondary" onclick="demo()">Добавить демоданные</button><button class="secondary" onclick="clearDemo()">Удалить демоданные</button></div><div class="footer">FamilyFlow · данные хранятся в этом браузере</div><script>
+// ---------- Данные ----------
+let data;
+try { data = JSON.parse(localStorage.getItem('budget')); } catch(e) { data = null; }
+if (!data) {
+  data = {
+    cats: {
+      expense: ['Продукты','Жильё','Транспорт','Здоровье','Прочее'],
+      income: ['Зарплата','Подработка','Прочее']
+    },
+    ops: []
+  };
+}
+function save(){ try { localStorage.setItem('budget', JSON.stringify(data)); } catch(e) {} }
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' ₽';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colors = ['#8460e9','#ff9876','#28b99a','#ed78b6','#e8b34f','#5689ed','#13a4b4','#8c8c8c']; let editing=null;
+
+// ---------- Категории ----------
+function fillCats(){
+  const t = $('type').value;
+  $('cat').innerHTML = data.cats[t].map(c => `<option>${esc(c)}</option>`).join('');
+}
+function addCat(){
+  const name = $('newCat').value.trim();
+  const t = $('type').value;
+  if (!name) return alert('Впишите название категории');
+  if (data.cats[t].includes(name)) return alert('Такая категория уже есть');
+  data.cats[t].push(name);
+  save(); fillCats();
+  $('cat').value = name;
+  $('newCat').value = '';
+}
+
+// ---------- Операции ----------
+function addOp(){
+  const amount = parseFloat($('amount').value);
+  if (!(amount > 0)) return alert('Введите сумму больше нуля');
+  if (!$('date').value) return alert('Выберите дату');
+  const op = {
+    id: editing ?? Date.now(),
+    type: $('type').value,
+    amount: amount,
+    cat: $('cat').value,
+    date: $('date').value,
+    note: $('note').value.trim()
+  }; if(editing!==null){data.ops=data.ops.map(o=>o.id===editing?op:o)}else{data.ops.push(op)}; closeEntry(); toast('Операция сохранена');
+  save();
+  $('amount').value = ''; $('note').value = '';
+  preset('all'); showPage('operations');
+}
+function delOp(id){
+  if (!confirm('Удалить эту операцию?')) return;
+  data.ops = data.ops.filter(o => o.id !== id);
+  save(); render();
+}
+
+// ---------- Период и расчёты ----------
+function periodOps(){
+  const f = $('from').value, t = $('to').value;
+  return data.ops.filter(o => (!f || o.date >= f) && (!t || o.date <= t));
+}
+function sumBy(ops, type){
+  const res = Object.create(null);
+  ops.filter(o => o.type === type).forEach(o => res[o.cat] = (res[o.cat] || 0) + o.amount);
+  return res;
+}
+const total = obj => Object.values(obj).reduce((a,b) => a + b, 0);
+
+function drawBars(el, obj){
+  const items = Object.entries(obj).sort((a,b) => b[1] - a[1]);
+  if (!items.length){ el.innerHTML = '<i>Пока нет данных за этот период</i>'; return; }
+  const max = items[0][1], sum = total(obj);
+  el.innerHTML = items.map(([name, val], i) => `
+    <div class="bar-row">
+      <div class="bar-name">${esc(name)}</div>
+      <div class="bar-wrap"><div class="bar" style="width:${val/max*100}%;background:${colors[i % colors.length]}"></div></div>
+      <div class="bar-val">${fmt(val)} (${Math.round(val/sum*100)}%)</div>
+    </div>`).join('');
+}
+
+// ---------- Отрисовка ----------
+function render(){
+  const ops = periodOps();
+  const inc = sumBy(ops,'income'), exp = sumBy(ops,'expense');
+  const ti = total(inc), te = total(exp);
+  $('kInc').textContent = fmt(ti);
+  $('kExp').textContent = fmt(te);
+  $('kBal').textContent = fmt(ti - te);
+  $('kSave').textContent = ti > 0 ? 'Сберегли ' + Math.round((ti-te)/ti*100) + '% дохода' : '';
+  drawBars($('chartExp'), exp);
+  drawBars($('chartInc'), inc);
+
+  drawDonut('donutExp',exp); drawDonut('donutInc',inc); const gross=ti+te; $('flow').innerHTML=gross?`<i style="width:${ti/gross*100}%;background:#28b99a"></i><i style="width:${te/gross*100}%;background:#ff9876"></i>`:''; $('flowNote').textContent=gross?`Доходы ${Math.round(ti/gross*100)}% · Расходы ${Math.round(te/gross*100)}%`:'Добавьте операции для сравнения'; renderLimit(te); const search=$('search').value.toLowerCase(); const sorted = [...ops].filter(o=>($('filter').value==='all'||o.type===$('filter').value)&& (o.cat+' '+o.note).toLowerCase().includes(search)).sort((a,b) => b.date.localeCompare(a.date));
+  $('list').innerHTML = sorted.length ? sorted.map(o => `
+    <tr>
+      <td>${o.date.split('-').reverse().join('.')}</td>
+      <td>${esc(o.cat)}</td>
+      <td style="color:${o.type==='income'?'#1e7a3c':'#b22d2d'}">${o.type==='income'?'+':'−'}${fmt(o.amount)}</td>
+      <td>${esc(o.note)}</td>
+      <td><button class="secondary" onclick="editOp(${o.id})">✎ Редактировать</button> <button class="del" onclick="delOp(${o.id})">Удалить</button></td>
+    </tr>`).join('') : '<tr><td colspan="5"><i>Операций пока нет</i></td></tr>';
+}
+
+// ---------- Помощник ----------
+function ask(){
+  const q = $('q').value.toLowerCase().trim();
+  if (!q) return;
+  const ops = periodOps();
+  const inc = sumBy(ops,'income'), exp = sumBy(ops,'expense');
+  const ti = total(inc), te = total(exp);
+  const period = ($('from').value && $('to').value)
+    ? `за период ${$('from').value.split('-').reverse().join('.')} – ${$('to').value.split('-').reverse().join('.')}`
+    : 'за всё время';
+  let a;
+
+  const allCats = [...new Set([...data.cats.expense, ...data.cats.income])];
+  const found = allCats.find(c => q.includes(c.toLowerCase().slice(0, Math.max(4, c.length - 2))));
+
+  if (q.includes('больше всего') || q.includes('самая крупная') || q.includes('топ')) {
+    const top = Object.entries(exp).sort((a,b) => b[1] - a[1])[0];
+    a = top ? `Больше всего потрачено на «${top[0]}»: ${fmt(top[1])} (${Math.round(top[1]/te*100)}% всех расходов) ${period}.`
+            : 'Расходов за этот период пока нет.';
+  } else if (found && (exp[found] || inc[found])) {
+    const parts = [];
+    if (exp[found]) parts.push(`расходы — ${fmt(exp[found])}`);
+    if (inc[found]) parts.push(`доходы — ${fmt(inc[found])}`);
+    a = `По категории «${found}» ${period}: ${parts.join(', ')}.`;
+  } else if(q.includes('сэконом')) {const top=Object.entries(exp).sort((a,b)=>b[1]-a[1])[0]; a=top?`Если сократить расходы категории «${top[0]}» на 10%, потенциальная экономия ${fmt(top[1]*.1)} за выбранный период. Проверьте, какие траты необязательны.`:'Пока нет расходов для анализа.'; } else if (q.includes('остал') || q.includes('баланс') || q.includes('сэконом') || q.includes('сберег') || q.includes('отложить')) {
+    a = `${period[0].toUpperCase() + period.slice(1)}: доходы ${fmt(ti)}, расходы ${fmt(te)}, остаток ${fmt(ti - te)}.`;
+  } else if (q.includes('доход') || q.includes('заработ') || q.includes('получил')) {
+    a = `Доходы ${period}: ${fmt(ti)}.`;
+  } else if (q.includes('расход') || q.includes('потрат') || q.includes('трат')) {
+    a = `Расходы ${period}: ${fmt(te)}.`;
+  } else if (found) {
+    a = `По категории «${found}» за этот период операций нет.`;
+  } else {
+    a = 'Я пока умею отвечать про: доходы, расходы, остаток, «на что уходит больше всего» и суммы по любой вашей категории. Попробуйте, например: «сколько потратили на продукты?»';
+  }
+  if(q.includes('проанализируй')){const top=Object.entries(exp).sort((a,b)=>b[1]-a[1])[0];a=`Доходы: ${fmt(ti)}. Расходы: ${fmt(te)}. Остаток: ${fmt(ti-te)}. `+(top?`Крупнейшая категория: ${top[0]} (${fmt(top[1])}). `:'')+(ti<te?'Расходы превышают доходы: проверьте необязательные платежи.':'Учитывайте предстоящие обязательные платежи перед накоплением.');} else if(q.includes('сравни')){const d=new Date(),y=d.getFullYear(),m=d.getMonth();const prev=data.ops.filter(o=>o.date>=localDate(new Date(y,m-1,1))&&o.date<=localDate(new Date(y,m,0)));const curr=data.ops.filter(o=>o.date>=localDate(new Date(y,m,1))&&o.date<=localDate(d));const p=total(sumBy(prev,'expense')),c=total(sumBy(curr,'expense'));a=`Расходы текущего месяца: ${fmt(c)}. Полный прошлый месяц: ${fmt(p)}. Разница: ${fmt(c-p)}. Текущий месяц может быть неполным.`;} appendChat($('q').value,a);$('q').value='';
+}
+
+
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2300)}
+function editOp(id){const o=data.ops.find(x=>x.id===id);if(!o)return;showPage('operations');$('entry').hidden=false;editing=id;$('type').value=o.type;fillCats();$('cat').value=o.cat;$('amount').value=o.amount;$('date').value=o.date;$('note').value=o.note;$('saveOp').textContent='Сохранить изменения';$('cancelEdit').style.display='';updateFormTitle();$('entry').scrollIntoView({block:'center'});$('amount').focus();}
+function resetEdit(){editing=null;$('saveOp').textContent='＋ Добавить';$('cancelEdit').style.display='';$('amount').value='';$('note').value=''}
+function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function preset(p){const d=new Date(),y=d.getFullYear(),m=d.getMonth();$('from').value=p==='all'?'':localDate(p==='year'?new Date(y,0,1):p==='prev'?new Date(y,m-1,1):new Date(y,m,1));$('to').value=p==='all'?'':localDate(p==='prev'?new Date(y,m,0):d);render()}
+function drawDonut(id,obj){const a=Object.entries(obj).sort((a,b)=>b[1]-a[1]),sum=total(obj);let pos=0;const stops=a.map(([k,v],i)=>{const start=pos;pos+=v/sum*100;return `${colors[i%colors.length]} ${start}% ${pos}%`});$(id).innerHTML=`<div class="donut" style="background:${sum?'conic-gradient('+stops.join(',')+')':'#e9e8f3'}"><div>${fmt(sum)}<small>Всего</small></div></div>`}
+function setLimit(){data.limit=Math.max(0,Number($('limit').value)||0);save();render()}
+function renderLimit(te){const l=data.limit||0;$('limitNote').textContent=l?(te>l?'Превышение: '+fmt(te-l):'Доступно: '+fmt(l-te)):'Установите лимит для контроля расходов';$('limitBar').innerHTML=l?`<i style="width:${Math.min(100,te/l*100)}%;background:${te>=l?'#d44d68':'#28b99a'}"></i>`:''}
+function quickAsk(q){$('q').value=q;ask()}
+function demo(){if(!confirm('Добавить демонстрационные операции? Ваши данные сохранятся.'))return; if(data.ops.some(o=>o.demo)){toast('Демоданные уже добавлены');return}const items=[['income','Зарплата',95000],['income','Подработка',22000],['expense','Продукты',23600],['expense','Жильё',28000],['expense','Транспорт',7800],['expense','Здоровье',4500],['expense','Прочее',6500]];items.forEach(([type,cat,amount],i)=>{if(!data.cats[type].includes(cat))data.cats[type].push(cat);data.ops.push({id:Date.now()+i,type,cat,amount,date:localDate(new Date()),note:'Демо',demo:true})});save();fillCats();preset('month');toast('Демоданные добавлены')}
+function exportCSV(){const cell=x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const rows=[['Дата','Тип','Категория','Сумма','Комментарий'],...periodOps().map(o=>[o.date,o.type==='income'?'Доход':'Расход',o.cat,o.amount,o.note])];const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='family-budget.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+
+function showPage(page){['operations','history','analytics','assistant'].forEach(id=>$(id).hidden=!(id===page||(id==='history'&&page==='operations')));document.querySelectorAll('.navtab').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});if(page==='analytics'||page==='assistant')render();}
+function updateFormTitle(){$('formTitle').textContent=(editing!==null?'Редактировать: ':'Новый ')+($('type').value==='income'?'доход':'расход');$('saveOp').textContent=editing!==null?'Сохранить изменения':$('type').value==='income'?'Сохранить доход':'Сохранить расход';}
+function startOp(type){showPage('operations');resetEdit();$('type').value=type;fillCats();$('date').value=localDate(new Date());$('entry').hidden=false;updateFormTitle();$('entry').scrollIntoView({block:'center'});$('amount').focus();}
+function closeEntry(){resetEdit();$('entry').hidden=true;}
+function appendChat(q,a){for(const [cl,t] of [['chatuser',q],['answer',a]]){const e=document.createElement('div');e.className=cl;e.textContent=t;$('chat').append(e);}}
+function clearChat(){$('chat').textContent='';appendChat('Новый диалог','Чем помочь?');}
+function clearDemo(){if(confirm('Удалить только демонстрационные операции?')){data.ops=data.ops.filter(o=>!o.demo);save();render();toast('Демоданные удалены');}}
+async function copyReport(){if(!confirm('Скопировать финансовый отчёт за выбранный период? Он содержит суммы по категориям. Вы сможете проверить его перед отправкой в ChatGPT.'))return;const ops=periodOps();const t='Проанализируй мой семейный бюджет и ответь на мой вопрос. Период: '+($('from').value||'начало')+' — '+($('to').value||'всё время')+'\nДоходы: '+JSON.stringify(sumBy(ops,'income'))+'\nРасходы: '+JSON.stringify(sumBy(ops,'expense'));try{await navigator.clipboard.writeText(t);toast('Отчёт скопирован');}catch(e){const a=document.createElement('textarea');a.value=t;$('chat').append(a);a.select();toast('Скопируйте выделенный отчёт вручную');}}
+
+// ---------- Старт ----------
+const today = localDate(new Date()); $('limit').value=data.limit||'';
+$('date').value = today;
+$('from').value = today.slice(0,8) + '01';
+$('to').value = today;
+fillCats();
+render();
+preset("all");showPage("operations");
+</script>
+</body>
+</html>
